@@ -132,7 +132,7 @@ PELTEC_LEGACY_EXTRA_SENSORS = {
     "B_cm2k": [None, "mdi:counter", None, "CM2K Module Count"],
     "B_addConf": [None, "mdi:code-braces", None, "Accessory Bitmask"],
     "B_Inp1": [None, "mdi:code-braces", None, "Input Bitmask"],
-    "B_zahPa": [None, "mdi:pump", None, "Additional Pump Demand"],
+    "B_zahPa": [None, "mdi:pump", None, "Buffer Loading Demand"],
     "B_zahK1_K2": [None, "mdi:pump", None, "K1/K2 Pump Demand"],
     "B_zahValve": [None, "mdi:pipe-valve", None, "Valve Demand"],
     "B_fan": [None, "mdi:fan", None, "Fan Speed"],
@@ -140,7 +140,9 @@ PELTEC_LEGACY_EXTRA_SENSORS = {
     "B_FotV": [None, "mdi:fire-alert", None, "Fire Sensor"],
     "B_misP": [None, "mdi:pipe-valve", None, "Mixing Valve"],
     "B_puz": [None, "mdi:transfer-up", None, "Pellet Transporter"],
-    "B_Paku": [None, "mdi:pump", None, "Accumulator Pump"],
+    # "aku": the accumulation (buffer) tank. On a PelTec II it switches with the return temperature while the boiler
+    # fires and moves the boiler's leftover heat to the buffer when it is off; the pump that does it is the PWM pump.
+    "B_Paku": [None, "mdi:pump", None, "Buffer Loading"],
     "B_Pk1_k2": [None, "mdi:pump", None, "K1/K2 Pump"],
     "B_Valve": [None, "mdi:pipe-valve", None, "Valve State"],
     "B_VAC_STS": [None, "mdi:vacuum", None, "Vacuum Status"],

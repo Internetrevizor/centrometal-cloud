@@ -1,6 +1,6 @@
 # Centrometal Cloud for Home Assistant
 
-![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)
+![Version](https://img.shields.io/badge/version-1.3.2-blue.svg)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-blue.svg)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)
 
@@ -120,6 +120,8 @@ Configuration is through the Home Assistant UI. Enter the Centrometal account e-
 Each boiler is a device named after its product ("PelTec II Lambda"), after the optional prefix and, on an account with several boilers, the serial number. Home Assistant puts the device name in front of every entity name ("PelTec II Lambda Boiler Temperature") and builds the entity IDs from both (`sensor.peltec_ii_lambda_boiler_temperature`). To shorten or change the names, rename the device: Home Assistant offers to rename its entities with it.
 
 The integration options (**Configure**) control the HTTP refresh and reconnect timing.
+
+How often a value changes in Home Assistant depends on the boiler. Between two refreshes (240 s by default) the portal passes on only what the boiler sends by itself, which on a PelTec II is a step of 1 °C in the boiler temperature, 2 °C in the return, 3 °C in the flue gas, about 1 % in the lambda probe, and every change of the stage, pumps, fan and feeder. The lower buffer sensor, the DHW tank and the outside temperature come only with a refresh, and a change smaller than the step shows only at the next refresh: the return can go from 47 °C to 45 °C. These steps were measured on one PelTec II Lambda through its WiFi module; a refresh more often than every 60 s gives nothing, as the integration checks once a minute.
 
 There are no weather switches. The setup and options screens are available in English, French and Romanian; entity names stay in English.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2 — Buffer Loading; how often values change
+
+- **PelTec and PelTec Compact:** "Accumulator Pump" is named "Buffer Loading" and "Additional Pump Demand" "Buffer Loading Demand". "Aku" is the buffer tank: on a PelTec II the state switches with the return temperature while the boiler fires, and moves the boiler's leftover heat to the buffer when it is off; the pump that runs is the PWM pump, not another one. Entity IDs that exist stay; a new install gets `..._buffer_loading`.
+- **README:** how often each value changes, with the steps at which the boiler sends a value by itself.
+
 ## 1.3.1 — fewer state writes; a network error on a setting
 
 - **Fewer state writes.** When the realtime connection comes up or drops, every entity wrote its state once for each listener on the boiler's data: nine times on a PelTec II with seven settings and the calendar. It now writes it once.
