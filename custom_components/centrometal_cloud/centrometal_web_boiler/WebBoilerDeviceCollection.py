@@ -243,12 +243,19 @@ class WebBoilerDeviceCollection(dict):
             self.on_update_callbacks[update_key] = on_update_callback
 
     async def notify_all_updated(self) -> None:
-        for on_update_callback in list(self.on_update_callbacks.values()):
-            for device in self.values():
-                parameters = device["parameters"]
-                for parameter in list(parameters.values()):
+        """Tell every listener about every parameter, each parameter's own listeners once.
+
+        The parameter's own listeners are the entities. They are notified once per parameter, not once per
+        collection listener: with the calendar and seven settings listening on the collection, a PelTec II had
+        every entity write its state nine times. They are also notified when nothing listens on the
+        collection, as before the websocket has ever connected.
+        """
+        on_update_callbacks = list(self.on_update_callbacks.values())
+        for device in self.values():
+            for parameter in list(device["parameters"].values()):
+                for on_update_callback in on_update_callbacks:
                     await on_update_callback(device, parameter, True)
-                    await parameter.notify_updated()
+                await parameter.notify_updated()
 
     def get_device_by_id(self, id: str | int) -> WebBoilerDevice:
         target = str(id)

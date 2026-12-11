@@ -24,6 +24,7 @@ from typing import Any
 SELECTOR_SLOT = 223
 TABLE_SLOTS = {1: 224, 2: 225, 3: 226}
 SCHEDULE_SLOTS = frozenset({SELECTOR_SLOT, *TABLE_SLOTS.values()})
+_SCHEDULE_SLOT_TEXTS = frozenset(str(slot) for slot in SCHEDULE_SLOTS)
 
 VALUES_PER_DAY = 10
 DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
@@ -38,7 +39,7 @@ Window = tuple[int, int]
 def is_schedule_parameter(name: str) -> bool:
     """``PVAL_223_0`` to ``PVAL_226_69``: the values this module decodes."""
     parts = name.split("_")
-    return len(parts) == 3 and parts[0] == "PVAL" and parts[1] in {str(slot) for slot in SCHEDULE_SLOTS}
+    return len(parts) == 3 and parts[0] == "PVAL" and parts[1] in _SCHEDULE_SLOT_TEXTS
 
 
 def _int(value: Any) -> int | None:

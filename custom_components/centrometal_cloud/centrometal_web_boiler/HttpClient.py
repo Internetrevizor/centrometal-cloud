@@ -443,11 +443,6 @@ class HttpClient(HttpClientBase):
         data = {"parameters": {f"PRD {dbindex} 0": "ALL"}}
         return await self._control_advanced(id, data)
 
-    def get_table_data_all(self, id: str | int, tableStartIndex: int, tableSize: int) -> list:
-        # NOTE: this is intentionally synchronous; it produces a list of
-        # coroutine objects for the caller to ``await asyncio.gather(...)``.
-        return [self.get_table_data(id, tableStartIndex, i) for i in range(1, tableSize + 1)]
-
     async def set_parameter_value(self, id: str | int, dbindex: int | str, value: float) -> dict[str, Any]:
         """Write an editable settings slot.
 

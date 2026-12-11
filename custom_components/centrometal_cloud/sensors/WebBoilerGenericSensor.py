@@ -214,13 +214,7 @@ class WebBoilerGenericSensor(SensorEntity):
         set — that's true today (checked across every device table) but
         isn't an invariant a future edit is guaranteed to preserve.
         """
-        text_returning_params = (
-            WebBoilerGenericSensor._YES_NO_PARAMS
-            | WebBoilerGenericSensor._ON_OFF_PARAMS
-            | WebBoilerGenericSensor._VALVE_PARAMS
-            | {"B_razina", "B_SUP_TYPE", "B_specG", "B_start", "B_Inp1", "B_addConf"}
-        )
-        if self._param_name in text_returning_params:
+        if self._param_name in self._TEXT_RETURNING_PARAMS:
             return None
 
         # All CNT_ counters are whole numbers, whether they count events
@@ -288,6 +282,11 @@ class WebBoilerGenericSensor(SensorEntity):
 
     # Valve states
     _VALVE_PARAMS = {"B_Valve"}
+
+    # Read on every state write (Home Assistant asks for the precision each time), so built once.
+    _TEXT_RETURNING_PARAMS = frozenset(
+        _YES_NO_PARAMS | _ON_OFF_PARAMS | _VALVE_PARAMS | {"B_razina", "B_SUP_TYPE", "B_specG", "B_start", "B_Inp1", "B_addConf"}
+    )
 
     @property
     def native_value(self) -> Any:

@@ -527,7 +527,13 @@ class WebBoilerClient:
                 self.log_account,
             )
             return False
-        response = await self.http_client.set_parameter_value(device["id"], dbindex, value)
+        try:
+            response = await self.http_client.set_parameter_value(device["id"], dbindex, value)
+        except HttpClientAuthError:
+            raise
+        except HttpClientConnectionError as e:
+            self.logger.warning("WebBoilerClient::set_parameter_value failed: %s (%s)", e, self.log_account)
+            return False
         ok = _response_is_success(response)
         if not ok:
             self.logger.warning(

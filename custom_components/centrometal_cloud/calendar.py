@@ -8,11 +8,12 @@ the boiler or on the portal, not here. See schedule.py for the layout.
 
 from __future__ import annotations
 
+from asyncio import Handle
 from datetime import datetime, timedelta
 from typing import Any
 
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.util import dt as dt_util
 
 from .common import create_device_info, format_name
@@ -41,6 +42,7 @@ class WebBoilerScheduleCalendar(CalendarEntity):
         self._serial = device["serial"]
         self._attr_name = format_name(hass, device, f"{device['product']} Boiler Schedule")
         self._attr_unique_id = f"{self._serial}_calendar_boiler_schedule"
+        self._pending_write: Handle | None = None
 
     async def async_added_to_hass(self) -> None:
         # The tables arrive in many realtime messages, long after setup; one
@@ -49,10 +51,21 @@ class WebBoilerScheduleCalendar(CalendarEntity):
 
     async def async_will_remove_from_hass(self) -> None:
         self.web_boiler_client.data.set_on_update_callback(None, self._attr_unique_id)
+        if self._pending_write is not None:
+            self._pending_write.cancel()
+            self._pending_write = None
 
     async def _parameter_updated(self, device, parameter, _create: bool = False) -> None:
         if device is self._device and is_schedule_parameter(str(parameter.get("name", ""))):
-            self.async_write_ha_state()
+            # A table is 70 values and the selector one more, and a message or a refresh brings many of them at
+            # once: the state is written once, after all of them, rather than once for each.
+            if self._pending_write is None:
+                self._pending_write = self.hass.loop.call_soon(self._write_pending_state)
+
+    @callback
+    def _write_pending_state(self) -> None:
+        self._pending_write = None
+        self.async_write_ha_state()
 
     @property
     def should_poll(self) -> bool:

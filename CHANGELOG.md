@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1 — fewer state writes; a network error on a setting
+
+- **Fewer state writes.** When the realtime connection comes up or drops, every entity wrote its state once for each listener on the boiler's data: nine times on a PelTec II with seven settings and the calendar. It now writes it once.
+- **Boiler Schedule calendar:** one state write for a batch of schedule values instead of one for each of the 70 values of a table.
+- **Settings (number entities):** a network error while writing a setting is reported as "The new value could not be sent, or the controller did not accept it" instead of an unexpected error.
+- No entity, entity ID, name or state changes.
+
 ## 1.3.0 — Cm Pelet-set: Boiler State, Setup decoded; BioTec Return Temperature
 
 From the controller manual "Technical instructions CONTROLLER - CPREG-Touch" (Cm Pelet-set) and the boiler manual "Technical instructions BioTec-L".

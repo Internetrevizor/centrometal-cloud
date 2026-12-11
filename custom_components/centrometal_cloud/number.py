@@ -402,7 +402,7 @@ class WebBoilerSettingNumber(NumberEntity, RestoreEntity):
                 "The Centrometal session had expired, so the setting was not changed. Please try again."
             ) from err
         if not accepted:
-            raise HomeAssistantError("The controller did not accept the new value")
+            raise HomeAssistantError("The new value could not be sent, or the controller did not accept it")
         try:
             refreshed = await self.web_boiler_client.refresh()
         except HttpClientAuthError as err:
