@@ -51,8 +51,13 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install the Home Assistant test harness
+        # The second install applies the versions Home Assistant itself pins.
+        # The harness pins Home Assistant but not what Home Assistant depends
+        # on, so a new release of such a package (habluetooth 10) broke every
+        # test before it started.
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r tests_ha/requirements.txt
+          python -m pip install -r tests_ha/requirements.txt -c "$(python -c "from importlib.resources import files; print(files('homeassistant') / 'package_constraints.txt')")"
       - name: Run the integration against the fake cloud
         run: python -m pytest -c tests_ha/pytest.ini tests_ha -v

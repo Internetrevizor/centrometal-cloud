@@ -1,4 +1,7 @@
 # Runs the integration inside a real Home Assistant (see conftest.py). The
-# harness pins a matching Home Assistant release.
+# harness pins a matching Home Assistant release, but not that release's own
+# dependencies: install a second time with Home Assistant's constraints,
+#   pip install -r tests_ha/requirements.txt -c <site-packages>/homeassistant/package_constraints.txt
+# as validate.yml does.
 pytest-homeassistant-custom-component
 websockets>=13.1
