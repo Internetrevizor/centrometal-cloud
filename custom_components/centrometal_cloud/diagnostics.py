@@ -49,6 +49,8 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry) -> dict
         }
     return {
         "entry": async_redact_data(dict(entry.data), TO_REDACT),
+        # The refresh and retry intervals: they decide how old a value may get.
+        "options": dict(entry.options),
         "websocket_connected": runtime.client.is_websocket_connected(),
         # Answers "why is everything unavailable?" without needing a debug log:
         # a connected socket that has delivered nothing looks identical to a

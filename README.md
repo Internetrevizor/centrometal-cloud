@@ -1,6 +1,6 @@
 # Centrometal Cloud for Home Assistant
 
-![Version](https://img.shields.io/badge/version-1.3.2-blue.svg)
+![Version](https://img.shields.io/badge/version-1.3.3-blue.svg)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-blue.svg)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)
 
@@ -77,8 +77,9 @@ Besides the common mappings, a BioTec-Plus (also sold as Morvan GMX EASY) gets:
 
 - **Tank Level** (`B_razina`: Empty / Reserve / Full) and **Fuel Level** (`B_razP`, %). The controller can report them only after setup; until it does, both entities are unavailable rather than showing a made-up value.
 - A **Pellet Mode** button that switches the boiler from wood to pellets. There is no remote command back to wood.
+- A temperature of **-55** is unknown, as on a BioTec-L: the boiler reports it for a sensor it does not read.
 
-Both come from the AndroFlo BioTec-Plus fork, where they were confirmed on a real boiler. They are not tested by the maintainer here.
+All three come from the AndroFlo BioTec-Plus fork, where they were confirmed on a real boiler. They are not tested by the maintainer here.
 
 ## Installation
 
@@ -133,7 +134,7 @@ The `Last updated` attribute is the time the reading itself last changed, not th
 
 ## Diagnostics
 
-The Home Assistant diagnostics download includes the current parsed boiler data with credentials and location fields redacted, plus the connection health used to decide entity availability (websocket state, age of the last realtime message, time since the last successful HTTP refresh).
+The Home Assistant diagnostics download includes the current parsed boiler data with credentials and location fields redacted, the integration options, plus the connection health used to decide entity availability (websocket state, age of the last realtime message, time since the last successful HTTP refresh).
 
 ## Debug logging
 

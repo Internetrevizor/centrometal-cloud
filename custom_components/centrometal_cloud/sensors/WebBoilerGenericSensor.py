@@ -295,7 +295,10 @@ class WebBoilerGenericSensor(SensorEntity):
             return valid_temperature(self._param_name, value)
         if self.device.get("type") == "peltec2" and self._param_name == "B_Oxy1":
             return valid_lambda(value)
-        if self.device.get("type") in {"biotec", "cmpelet"} and self._device_class == SensorDeviceClass.TEMPERATURE:
+        if (
+            self.device.get("type") in {"biotec", "biopl", "cmpelet"}
+            and self._device_class == SensorDeviceClass.TEMPERATURE
+        ):
             # -55 is a sensor the controller does not read; its screen shows "-" there. A valid value is kept as sent.
             return value if biotec_l.valid_temperature(value) is not None else None
         if self.device.get("type") == "peltec2" and self._param_name == "B_signal":
