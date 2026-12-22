@@ -102,7 +102,9 @@ class WebBoilerScheduleCalendar(CalendarEntity):
         upcoming = [event for event in self._events(now, now + timedelta(days=8)) if event.end > now]
         return min(upcoming, key=lambda event: event.start, default=None)
 
-    async def async_get_events(self, hass: HomeAssistant, start_date: datetime, end_date: datetime) -> list[CalendarEvent]:
+    async def async_get_events(
+        self, hass: HomeAssistant, start_date: datetime, end_date: datetime
+    ) -> list[CalendarEvent]:
         return self._events(start_date, end_date)
 
     @property

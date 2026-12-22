@@ -100,7 +100,9 @@ def test_unterminated_data_does_not_grow_the_buffer_without_bound() -> None:
 def test_buffering_still_works_below_the_cap() -> None:
     first, remainder = stomp.extract_complete_frames("MESSAGE\nsubscription:sub-1\n", "")
     assert first == []
-    frames, remainder = stomp.extract_complete_frames('destination:/topic/cm.inst.peltec.SN1\n\n{"B_TI":1}\x00', remainder)
+    frames, remainder = stomp.extract_complete_frames(
+        'destination:/topic/cm.inst.peltec.SN1\n\n{"B_TI":1}\x00', remainder
+    )
     assert remainder == ""
     assert len(frames) == 1
     assert frames[0]["headers"]["destination"] == "/topic/cm.inst.peltec.SN1"

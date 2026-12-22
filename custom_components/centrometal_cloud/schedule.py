@@ -109,7 +109,9 @@ def describe_day(windows: list[Window]) -> str:
     return ", ".join(f"{format_minutes(start)}-{format_minutes(end)}" for start, end in windows)
 
 
-def occurrences(week: list[list[Window]], start: datetime, end: datetime, tz: tzinfo) -> list[tuple[datetime, datetime]]:
+def occurrences(
+    week: list[list[Window]], start: datetime, end: datetime, tz: tzinfo
+) -> list[tuple[datetime, datetime]]:
     """Every window of a weekly table that overlaps [start, end), in the controller's time zone."""
     found: list[tuple[datetime, datetime]] = []
     day: date = start.astimezone(tz).date() - timedelta(days=1)

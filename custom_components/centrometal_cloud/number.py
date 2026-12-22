@@ -366,8 +366,7 @@ class WebBoilerSettingNumber(NumberEntity, RestoreEntity):
             )
         if not (minimum <= value <= maximum):
             raise HomeAssistantError(
-                f"{value:g} is outside the range the controller reports for this setting "
-                f"({minimum:g} to {maximum:g})"
+                f"{value:g} is outside the range the controller reports for this setting ({minimum:g} to {maximum:g})"
             )
         # Send what native_step advertises: a whole number for a 1-degree row,
         # one decimal for a tenth-resolution one. int() for the former so the
@@ -417,8 +416,7 @@ class WebBoilerSettingNumber(NumberEntity, RestoreEntity):
             await asyncio.wait_for(self._confirmed.wait(), timeout=CONFIRM_SECONDS)
         except TimeoutError as err:
             raise HomeAssistantError(
-                f"The setting was sent, but the controller has not reported {to_send:g} yet; "
-                "it may still apply it"
+                f"The setting was sent, but the controller has not reported {to_send:g} yet; it may still apply it"
             ) from err
 
     @property

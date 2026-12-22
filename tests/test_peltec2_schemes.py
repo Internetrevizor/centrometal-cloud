@@ -95,8 +95,7 @@ def test_scheme_43_keeps_one_entity_for_the_dhw_pump() -> None:
     assert created["B_P3"].extra_state_attributes["Function"] == "Not used in this configuration"
 
     circuit = {
-        e._param_name: e
-        for e in WebBoilerHeatingCircuitSensor.create_heating_circuits_entities(_FAKE_HASS, device)
+        e._param_name: e for e in WebBoilerHeatingCircuitSensor.create_heating_circuits_entities(_FAKE_HASS, device)
     }
     assert circuit["K1B_P"].name.endswith("DHW Pump (K1)")
 

@@ -250,8 +250,7 @@ class WebBoilerClient:
             self.last_successful_http_refresh = now
             if was_stale:
                 self.logger.info(
-                    "Centrometal HTTP refresh recovered from a stale period; "
-                    "re-rendering every entity (%s)",
+                    "Centrometal HTTP refresh recovered from a stale period; re-rendering every entity (%s)",
                     self.log_account,
                 )
                 await self.data.notify_all_updated()

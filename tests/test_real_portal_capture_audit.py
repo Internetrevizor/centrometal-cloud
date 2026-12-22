@@ -227,7 +227,6 @@ def test_portal_confirmed_values_and_invalid_sentinels() -> None:
     assert "B_REO" not in by_param
 
 
-
 def test_optional_dhw_and_buffer_states_follow_controller_configuration() -> None:
     device = _make_device(
         {
@@ -258,6 +257,7 @@ def test_optional_dhw_and_buffer_states_follow_controller_configuration() -> Non
     hidden = _by_parameter(asyncio.run(_run_sensor_setup(no_dhw_or_buffer)))
     assert {"B_PTV_PRI", "B_bup", "B_REC", "B_REO"}.isdisjoint(hidden)
 
+
 def test_documented_screen_telemetry_from_full_http_snapshot() -> None:
     device = _make_device(_load(HTTP_FIXTURE))
     entities = asyncio.run(_run_sensor_setup(device))
@@ -273,7 +273,6 @@ def test_documented_screen_telemetry_from_full_http_snapshot() -> None:
     assert by_param["B_resInd"].extra_state_attributes["Grate state"] == "Closed - ready to operate"
 
 
-
 def test_corrected_counter_names_units_and_statistics() -> None:
     device = _make_device(_load(REAL_FIXTURE))
     entities = asyncio.run(_run_sensor_setup(device))
@@ -284,6 +283,7 @@ def test_corrected_counter_names_units_and_statistics() -> None:
     assert by_param["CNT_15"].name.endswith("Boiler Work Time")
     assert by_param["CNT_15"].native_unit_of_measurement == "min"
     assert by_param["CNT_15"].state_class == "total_increasing"
+
 
 def test_lambda_entity_is_created_before_a_reading_exists_and_recovers() -> None:
     device = _make_device({"B_STATE": "OFF"})

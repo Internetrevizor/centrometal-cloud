@@ -1,4 +1,3 @@
-
 from homeassistant.core import HomeAssistant
 from homeassistant.components.sensor import SensorEntity
 

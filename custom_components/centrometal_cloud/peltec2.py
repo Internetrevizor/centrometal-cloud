@@ -134,6 +134,7 @@ TANK_LEVELS = {
     2: "Full",
 }
 
+
 class PelTec2Scheme(NamedTuple):
     """One PelTec II hydraulic configuration, as the boiler manual draws it.
 
@@ -176,6 +177,9 @@ class PelTec2Scheme(NamedTuple):
 # The controller reports B_bup/B_PTV_PRI/B_REC/B_REO in every configuration,
 # including ones with no buffer and no DHW tank, so their presence in a
 # snapshot proves nothing; whether they mean anything comes from this table.
+#
+# The table keeps its layout, one scheme in three lines.
+# fmt: off
 PELTEC2_SCHEMES: dict[int, PelTec2Scheme] = {
     1: PelTec2Scheme(
         "1. CRO + K1 mixing", buffer=None, dhw=None, recirculation=False,
@@ -373,6 +377,7 @@ PELTEC2_SCHEMES: dict[int, PelTec2Scheme] = {
         relays={},
     ),
 }
+# fmt: on
 
 # Zero-based B_KONF values, derived from the table above.
 BUFFER_CONFIGURATIONS = frozenset(number - 1 for number, scheme in PELTEC2_SCHEMES.items() if scheme.buffer)

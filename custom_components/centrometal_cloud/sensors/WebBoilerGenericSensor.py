@@ -61,6 +61,7 @@ def _is_number(value: Any) -> bool:
 
 class WebBoilerGenericSensor(SensorEntity):
     _attr_has_entity_name = True
+
     def __init__(self, hass: HomeAssistant, device, sensor_data, parameter, disabled_by_default: bool = False) -> None:
         self.hass = hass
         self.web_boiler_client = device["__client"]
@@ -285,7 +286,10 @@ class WebBoilerGenericSensor(SensorEntity):
 
     # Read on every state write (Home Assistant asks for the precision each time), so built once.
     _TEXT_RETURNING_PARAMS = frozenset(
-        _YES_NO_PARAMS | _ON_OFF_PARAMS | _VALVE_PARAMS | {"B_razina", "B_SUP_TYPE", "B_specG", "B_start", "B_Inp1", "B_addConf"}
+        _YES_NO_PARAMS
+        | _ON_OFF_PARAMS
+        | _VALVE_PARAMS
+        | {"B_razina", "B_SUP_TYPE", "B_specG", "B_start", "B_Inp1", "B_addConf"}
     )
 
     @property
@@ -589,8 +593,8 @@ class WebBoilerGenericSensor(SensorEntity):
             generic_map = BIOTEC_GENERIC_SENSORS
             skip_params = {"B_CMD"}
         elif device["type"] == "biopl":
-            # The tank state and fill level can arrive after setup. Create the parameters now so the entities exist from the start
-            # and fill in when the first value comes; until then they are
+            # The tank state and fill level can arrive after setup. Create the parameters now so the entities
+            # exist from the start and fill in when the first value comes; until then they are
             # unavailable rather than showing a made-up value.
             for late_parameter in _BIOTEC_PLUS_LATE_PARAMETERS:
                 if not device.has_parameter(late_parameter):
@@ -605,9 +609,7 @@ class WebBoilerGenericSensor(SensorEntity):
             if param_id in skip_params:
                 continue
             if device.get("type") == "peltec2" and param_id in _RELAY_PARAMETERS:
-                configuration = (
-                    device.get_parameter("B_KONF").get("value") if device.has_parameter("B_KONF") else None
-                )
+                configuration = device.get_parameter("B_KONF").get("value") if device.has_parameter("B_KONF") else None
                 relay = _RELAY_PARAMETERS[param_id]
                 function = relay_function(configuration, relay)
                 known_scheme = peltec2_scheme(configuration) is not None

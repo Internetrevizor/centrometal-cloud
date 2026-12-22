@@ -86,9 +86,7 @@ def _async_remove_obsolete_sensors(hass: HomeAssistant, config_entry, devices, e
     completeness first — see device_snapshot_is_complete().
     """
     registry = er.async_get(hass)
-    current_unique_ids = {
-        entity.unique_id for entity in entities if getattr(entity, "unique_id", None) is not None
-    }
+    current_unique_ids = {entity.unique_id for entity in entities if getattr(entity, "unique_id", None) is not None}
     devices_by_serial = {str(device["serial"]): device for device in devices}
 
     for serial, device in devices_by_serial.items():
@@ -119,11 +117,12 @@ def _async_show_boiler_state(hass: HomeAssistant, devices) -> None:
     """Bring a Boiler State out of the hidden, disabled entity it was before.
 
     Up to 1.1.0 the stage of a BioTec-L, and up to 1.2.0 that of a Pelet-set, was an unclaimed parameter: a
-    disabled, hidden sensor named "B_STATE", with the same unique ID the Boiler State sensor has now. Home Assistant keeps those flags in its registry (and
-    restores them if the entry is deleted), so the new sensor would stay disabled. Flags the integration set are
-    cleared; a flag the user set is left alone. An entry still disabled by the integration has never been used, so
-    it also takes the entity ID a new install gets ("..._boiler_state" instead of "..._b_state"). Home Assistant
-    reloads the integration once, about 30 seconds later, as it does whenever an entity is enabled.
+    disabled, hidden sensor named "B_STATE", with the same unique ID the Boiler State sensor has now. Home
+    Assistant keeps those flags in its registry (and restores them if the entry is deleted), so the new sensor
+    would stay disabled. Flags the integration set are cleared; a flag the user set is left alone. An entry still
+    disabled by the integration has never been used, so it also takes the entity ID a new install gets
+    ("..._boiler_state" instead of "..._b_state"). Home Assistant reloads the integration once, about 30 seconds
+    later, as it does whenever an entity is enabled.
     """
     registry = er.async_get(hass)
     for device in devices:

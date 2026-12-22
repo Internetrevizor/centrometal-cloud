@@ -56,7 +56,10 @@ def test_a_message_on_the_stomp_exchange_is_read() -> None:
 
 def test_a_message_with_the_old_destination_is_still_read() -> None:
     collection, device = _collection()
-    frame = {"headers": {"subscription": "sub-1", "destination": f"/topic/cm.inst.peltec2.{SERIAL}"}, "body": '{"B_Tk1":"30"}'}
+    frame = {
+        "headers": {"subscription": "sub-1", "destination": f"/topic/cm.inst.peltec2.{SERIAL}"},
+        "body": '{"B_Tk1":"30"}',
+    }
     asyncio.run(collection.parse_real_time_frame(frame))
     assert device.get_parameter("B_Tk1")["value"] == "30"
 

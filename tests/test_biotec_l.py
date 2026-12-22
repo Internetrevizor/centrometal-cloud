@@ -96,7 +96,16 @@ def test_only_a_biotec_l_gets_the_biotec_l_texts() -> None:
 
 @pytest.mark.parametrize(
     ("value", "expected"),
-    [("-55", None), (-55, None), ("-45", None), ("-44.9", -44.9), ("13.7", 13.7), ("40", 40.0), ("?", None), (None, None)],
+    [
+        ("-55", None),
+        (-55, None),
+        ("-45", None),
+        ("-44.9", -44.9),
+        ("13.7", 13.7),
+        ("40", 40.0),
+        ("?", None),
+        (None, None),
+    ],
 )
 def test_minus_55_is_a_sensor_the_controller_does_not_read(value, expected) -> None:
     assert biotec_l.valid_temperature(value) == expected

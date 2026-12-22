@@ -15,6 +15,7 @@ from .circuit_state import (
 
 class WebBoilerCircuitSwitch(SwitchEntity):
     _attr_has_entity_name = True
+
     def __init__(self, hass: HomeAssistant, device, naslov, dbindex) -> None:
         self.hass = hass
         self.web_boiler_client = device["__client"]
@@ -167,8 +168,7 @@ class WebBoilerCircuitSwitch(SwitchEntity):
         except HttpClientAuthError as err:
             await self._system.async_recover_http_session()
             raise HomeAssistantError(
-                "The Centrometal session had expired, so the heating circuit command was not sent. "
-                "Please try again."
+                "The Centrometal session had expired, so the heating circuit command was not sent. Please try again."
             ) from err
         if not accepted:
             # No relogin here: it would tear down the websocket for every

@@ -165,7 +165,8 @@ def test_only_confirmed_peltec2_circuit_fields_are_created() -> None:
         "K1B_Tsob1",
         "K1B_zahP",
     }
-    # Confirmed against the portal's K1 circuit page, so these are exposed; _recSrc and _recType have no confirmed meaning and are not.
+    # Confirmed against the portal's K1 circuit page, so these are exposed; _recSrc and _recType have no
+    # confirmed meaning and are not.
     assert exposed.issuperset(
         {
             "K1B_CircType",

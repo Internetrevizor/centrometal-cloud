@@ -32,6 +32,7 @@ def _value_is_on(v: Any) -> bool | None:
 
 class WebBoilerPowerSwitch(SwitchEntity):
     _attr_has_entity_name = True
+
     def __init__(self, hass: HomeAssistant, device) -> None:
         self.hass = hass
         self.web_boiler_client = device["__client"]
@@ -149,8 +150,7 @@ class WebBoilerPowerSwitch(SwitchEntity):
         except HttpClientAuthError as err:
             await self.web_boiler_system.async_recover_http_session()
             raise HomeAssistantError(
-                "The boiler command was sent, but the Centrometal session expired before the state "
-                "could be refreshed"
+                "The boiler command was sent, but the Centrometal session expired before the state could be refreshed"
             ) from err
         if not refreshed:
             raise HomeAssistantError(
