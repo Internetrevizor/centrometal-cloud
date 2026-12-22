@@ -9,12 +9,21 @@ src = ["custom_components", "tests"]
 # useless expressions) and UP (constructs that are deprecated aliases today
 # and removals tomorrow, e.g. asyncio.TimeoutError) are what actually keep a
 # long-lived integration compiling on the next Python.
-select = ["E4", "E7", "E9", "W", "F", "B", "UP", "ASYNC"]
+#
+# E501 and W keep lines within 120 characters and free of stray whitespace;
+# `ruff format --check` keeps one layout. C901 stops a function from growing
+# past 13 branches.
+select = ["E4", "E501", "E7", "E9", "W", "F", "B", "UP", "ASYNC", "C901"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 13
 
 [tool.ruff.lint.per-file-ignores]
 # Tests deliberately evaluate properties for their side effect of raising,
 # assert on broad exceptions, and import after sys.path setup.
 "tests/*" = ["B017", "B018", "E402"]
+# Older than the limit: one branch per boiler family and parameter.
+"custom_components/centrometal_cloud/sensors/WebBoilerGenericSensor.py" = ["C901"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
