@@ -1,0 +1,53 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Das Konto ist bereits eingerichtet",
+      "reauth_successful": "Die erneute Authentifizierung war erfolgreich",
+      "wrong_account": "Das angegebene Konto stimmt nicht mit dem bestehenden Konfigurationseintrag überein"
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen. Prüfe die Zugangsdaten und versuche es erneut.",
+      "invalid_auth": "Ungültige Authentifizierung.",
+      "too_many_requests": "Zu viele Anfragen. Versuche es später erneut.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "step": {
+      "user": {
+        "description": "Gib die Zugangsdaten deines Centrometal-Web-Boiler-Kontos ein.",
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort",
+          "prefix": "Präfix für Entitätsnamen"
+        },
+        "data_description": {
+          "prefix": "Optional. Verwende es, wenn eine Home-Assistant-Instanz mehrere Heizkessel enthält."
+        }
+      },
+      "reauth_confirm": {
+        "description": "Aktualisiere die Zugangsdaten deines Centrometal-Web-Boiler-Kontos.",
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort",
+          "prefix": "Präfix für Entitätsnamen"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Lege fest, wie Entitäten benannt werden, wie oft die Integration Centrometal abfragt und wie lange sie nach einem Verbindungsproblem wartet.",
+        "data": {
+          "refresh_interval": "Aktualisierungsintervall",
+          "retry_base_interval": "Erstes Wiederholungsintervall",
+          "retry_max_interval": "Maximales Wiederholungsintervall"
+        },
+        "data_description": {
+          "refresh_interval": "Wie oft der Kesselzustand bei bestehender Verbindung über HTTP aktualisiert wird.",
+          "retry_base_interval": "Wartezeit vor dem ersten erneuten Anmeldeversuch nach einem Verbindungsabbruch. Sie verdoppelt sich nach jedem weiteren Fehlschlag.",
+          "retry_max_interval": "Die Wartezeit vor einer erneuten Anmeldung wird nie länger als dieser Wert, egal wie lange der Ausfall dauert."
+        }
+      }
+    }
+  }
+}

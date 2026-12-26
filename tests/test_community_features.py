@@ -231,5 +231,5 @@ def test_translations_cover_the_same_keys() -> None:
         return out
 
     english = {k for k in keys(json.loads((base / "en.json").read_text())) if not k.startswith("entity.")}
-    for code in ("fr", "ro"):
+    for code in ("de", "fr", "ro"):
         assert keys(json.loads((base / f"{code}.json").read_text())) == english, code
