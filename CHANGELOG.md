@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.4 — German
+
+- **German** for the setup, re-authentication and options screens, next to English, French and Romanian. Entity names stay in English.
+- Nothing else changes.
+
 ## 1.3.3 — BioTec-Plus: -55 °C is unknown
 
 - **BioTec-Plus (`biopl`):** a temperature of -55 is shown as unknown, as on a BioTec-L and a Cm Pelet-set: the boiler reports it for a sensor it does not read, where its own screen shows "-". Confirmed by the owner of a BioTec-Plus.
