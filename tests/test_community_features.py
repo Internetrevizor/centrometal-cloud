@@ -125,6 +125,19 @@ def test_biotec_plus_shows_a_temperature_of_minus_55_as_unknown() -> None:
     assert created["B_Tdpl1"].native_value == "148.2"
 
 
+def test_peltec_shows_a_temperature_of_minus_55_as_unknown() -> None:
+    """A PelTec-lambda (v2.87_30L) with no DHW tank and no outside sensor reported -55 for all three."""
+    values = {"B_Tkm1": "-55", "B_Tva1": "-55", "B_Tptv1": "-55", "B_Tk1": "16.3", "B_KONF": "3"}
+    for device_type in ("peltec", "compact"):
+        created = _conf_entities(_device(device_type, "PelTec-lambda", values))
+        assert created["B_Tva1"].native_value is None
+        if device_type == "peltec":
+            assert created["B_Tkm1"].native_value is None
+            assert created["B_Tptv1"].native_value is None
+        # A valid value is kept as the portal sent it.
+        assert created["B_Tk1"].native_value == "16.3"
+
+
 def test_biotec_plus_unique_ids_match_the_original_integration() -> None:
     created = _conf_entities(_device("biopl", "BioTec-Plus"))
     assert created["B_razina"].unique_id == "ABC123-B_razina"

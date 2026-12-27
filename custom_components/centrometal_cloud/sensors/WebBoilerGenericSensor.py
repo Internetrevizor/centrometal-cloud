@@ -43,6 +43,10 @@ _RELAY_PARAMETERS = {"B_P1": 1, "B_P2": 2, "B_P3": 3, "B_P4": 4}
 # Relay functions under which P1 is the K1 circuit's own pump, and therefore the
 # same device K1B_P reports.
 _K1_OWN_PUMP = {"K1 Circuit Pump", "DHW Pump (K1)"}
+# Boilers seen to report -55 for a temperature sensor the controller does not read (the PelTec II has its own rule).
+_MINUS_55_FAMILIES = {"biotec", "biopl", "cmpelet", "peltec", "compact"}
+# Temperatures the PelTec table lists without a unit.
+_UNITLESS_TEMPERATURES = {"B_Tptv1"}
 # BioTec-Plus parameters that may only arrive after setup.
 _BIOTEC_PLUS_LATE_PARAMETERS = ("B_razina", "B_razP")
 
@@ -299,9 +303,8 @@ class WebBoilerGenericSensor(SensorEntity):
             return valid_temperature(self._param_name, value)
         if self.device.get("type") == "peltec2" and self._param_name == "B_Oxy1":
             return valid_lambda(value)
-        if (
-            self.device.get("type") in {"biotec", "biopl", "cmpelet"}
-            and self._device_class == SensorDeviceClass.TEMPERATURE
+        if self.device.get("type") in _MINUS_55_FAMILIES and (
+            self._device_class == SensorDeviceClass.TEMPERATURE or self._param_name in _UNITLESS_TEMPERATURES
         ):
             # -55 is a sensor the controller does not read; its screen shows "-" there. A valid value is kept as sent.
             return value if biotec_l.valid_temperature(value) is not None else None
