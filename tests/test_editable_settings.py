@@ -337,6 +337,16 @@ def test_an_unknown_index_falls_back_to_the_title_in_either_language() -> None:
     assert setting_icon_for("Ceva complet necunoscut") == "mdi:thermometer-cog"
 
 
+def test_another_boiler_gets_its_icons_from_the_titles() -> None:
+    """A PelTec-lambda numbers its settings one lower than a PelTec II: 67 is the differential there."""
+    from custom_components.centrometal_cloud.number import setting_icon
+
+    assert setting_icon(None, "Buffer tank temperature") == "mdi:storage-tank"
+    assert setting_icon(None, "Differential of buffer tank temperature") == "mdi:swap-vertical"
+    assert setting_icon(None, "Minimal buffer tank temperature") == "mdi:thermometer-low"
+    assert setting_icon(None, "Minimal buffer tank temperature-off") == "mdi:thermometer-off"
+
+
 def setting_icon_for(title: str) -> str:
     from custom_components.centrometal_cloud.number import setting_icon
 

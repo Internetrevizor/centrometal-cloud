@@ -72,8 +72,10 @@ SAME_VALUE = 0.05
 WRITE_LIMIT = 6
 WRITE_WINDOW_SECONDS = 600
 
-# Icons are keyed on the controller's own parameter index, which is stable
-# across firmwares, rather than on the row title, which the portal localises.
+# On a PelTec II the icons are keyed on the controller's own parameter index,
+# which is stable across firmwares, rather than on the row title, which the
+# portal localises. Another boiler numbers its settings differently: on a
+# PelTec-lambda the buffer tank temperature is 66 and 67 is its differential.
 _ICON_BY_DBINDEX = {
     576: "mdi:water-boiler",  # Boiler difference
     67: "mdi:storage-tank",  # Buffer tank temperature
@@ -84,13 +86,15 @@ _ICON_BY_DBINDEX = {
     292: "mdi:water-sync",  # DHW difference (K1 circuit)
 }
 
-# Fallback for an index this build has not seen, in the portal's two languages.
+# By title, for another boiler or an index this build has not seen, in the
+# portal's two languages. What the setting does comes before what it is for:
+# "Minimal buffer tank temperature-off" is a stop temperature, not a buffer one.
 _ICON_BY_KEYWORD = (
     (("dhw", "ptv"), "mdi:water-thermometer"),
-    (("buffer", "aku", "spremnik"), "mdi:storage-tank"),
-    (("stop",), "mdi:thermometer-off"),
+    (("stop", "-off"), "mdi:thermometer-off"),
     (("minimal", "minimum", "min.", "minimalna"), "mdi:thermometer-low"),
     (("differential", "difference", "razlika"), "mdi:swap-vertical"),
+    (("buffer", "aku", "spremnik"), "mdi:storage-tank"),
     (("boiler", "kotao", "kotla"), "mdi:water-boiler"),
 )
 _DEFAULT_ICON = "mdi:thermometer-cog"
@@ -291,7 +295,8 @@ class WebBoilerSettingNumber(NumberEntity, RestoreEntity):
 
     @property
     def icon(self) -> str:
-        return setting_icon(self._dbindex, self._row.get("naslov"))
+        index = self._dbindex if self._device.get("type") == "peltec2" else None
+        return setting_icon(index, self._row.get("naslov"))
 
     @property
     def native_unit_of_measurement(self) -> str | None:
