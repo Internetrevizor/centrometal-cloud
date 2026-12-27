@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.5 — PelTec (first generation): Boiler State; fewer state writes
+
+From the controller manual "Technical instructions using of REGULATION hot water boiler PelTec / PelTec-lambda" and the diagnostics of a PelTec-lambda 36 (v2.87_30L).
+
+- **New on a PelTec / PelTec-lambda (`peltec`): Boiler State**, with the texts of the PelTec II (`OFF: Switched off`, `D6: Power D6 (max)`, …): the manual lists the same stages (13.4, page 72). Until now the stage was a disabled, hidden sensor named "B_STATE"; it is enabled and becomes `sensor.<device>_boiler_state`. If you had enabled it yourself, it keeps its entity ID. Home Assistant reloads the integration once, about 30 seconds after the first start.
+- **PelTec and PelTec Compact: -55 °C is unknown**, as on the other boilers: the boiler reports it for a sensor that is not connected.
+- **Every boiler: fewer state writes.** The realtime channel sends a reading as a number and the refresh sends it as text, and the two counted as a change: at each refresh nearly every entity wrote its state and "Last updated" was the time of the refresh. A reading is now the same in either form.
+- Setting icons follow the titles on boilers other than the PelTec II, whose settings are numbered differently; the disabled "clMsgId" sensor is gone.
+
 ## 1.3.4 — German
 
 - **German** for the setup, re-authentication and options screens, next to English, French and Romanian. Entity names stay in English.
