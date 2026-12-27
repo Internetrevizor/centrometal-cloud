@@ -13,7 +13,7 @@ from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry, mock_restore_cache_with_extra_data
 
 from .conftest import DOMAIN
-from .fake_centrometal import BIOTEC_L, BIOTEC_PLUS, EMAIL, PELET_SET, PASSWORD, PELTEC2, wait_until
+from .fake_centrometal import BIOTEC_L, BIOTEC_PLUS, EMAIL, PELET_SET, PASSWORD, PELTEC, PELTEC2, wait_until
 
 
 async def _setup(hass, entry) -> None:
@@ -388,3 +388,59 @@ async def test_config_flow_creates_the_entry(hass, cloud):
     assert entry.state is ConfigEntryState.LOADED
     await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
+
+
+# PelTec (first generation)
+
+
+@pytest.mark.parametrize("boilers", [[PELTEC]])
+async def test_peltec_boiler_state_and_missing_sensors(hass, entry, broker):
+    await _setup(hass, entry)
+    state_id = _entity_id(hass, "sensor", "PTSERIAL-B_STATE")
+    assert state_id == "sensor.peltec_lambda_boiler_state"
+    assert hass.states.get(state_id).state == "OFF: Switched off"
+    assert hass.states.get(_entity_id(hass, "sensor", "PTSERIAL-B_Tva1")).state == "unknown"
+    assert float(hass.states.get(_entity_id(hass, "sensor", "PTSERIAL-B_Tk1")).state) == 16.3
+
+    await broker.publish("peltec", "PTSERIAL", {"B_STATE": "D6"})
+    await wait_until(lambda: hass.states.get(state_id).state == "D6: Power D6 (max)")
+    assert hass.states.get(state_id).attributes["Power level"] == 6
+
+
+@pytest.mark.parametrize("boilers", [[PELTEC]])
+async def test_peltec_boiler_state_comes_out_of_the_old_hidden_entity(hass, entry):
+    """Up to 1.3.4 the stage was a disabled, hidden "B_STATE" sensor with the same unique ID."""
+    registry = er.async_get(hass)
+    registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        "PTSERIAL-B_STATE",
+        config_entry=entry,
+        suggested_object_id="peltec_lambda_b_state",
+        disabled_by=er.RegistryEntryDisabler.INTEGRATION,
+        hidden_by=er.RegistryEntryHider.INTEGRATION,
+    )
+    await _setup(hass, entry)
+    entity_id = _entity_id(hass, "sensor", "PTSERIAL-B_STATE")
+    assert entity_id == "sensor.peltec_lambda_boiler_state"
+    assert registry.async_get(entity_id).disabled_by is None
+    assert registry.async_get(entity_id).hidden_by is None
+    assert hass.states.get(entity_id).state == "OFF: Switched off"
+
+
+@pytest.mark.parametrize("boilers", [[PELTEC]])
+async def test_peltec_boiler_state_the_user_enabled_keeps_its_entity_id(hass, entry):
+    registry = er.async_get(hass)
+    registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        "PTSERIAL-B_STATE",
+        config_entry=entry,
+        suggested_object_id="peltec_lambda_b_state",
+        hidden_by=er.RegistryEntryHider.INTEGRATION,
+    )
+    await _setup(hass, entry)
+    entity_id = _entity_id(hass, "sensor", "PTSERIAL-B_STATE")
+    assert entity_id == "sensor.peltec_lambda_b_state"
+    assert registry.async_get(entity_id).hidden_by is None
+    assert hass.states.get(entity_id).state == "OFF: Switched off"

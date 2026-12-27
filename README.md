@@ -54,6 +54,15 @@ The Lambda Probe entity is created even when the controller omits the reading wh
 
 The other families use the mappings of the original project; see [Supported boilers](#supported-boilers).
 
+## PelTec and PelTec-lambda (first generation)
+
+From the controller manual ("Technical instructions using of REGULATION hot water boiler PelTec / PelTec-lambda"), checked against the diagnostics of a PelTec-lambda 36 (v2.87_30L):
+
+- **Boiler State** with the texts of the PelTec II: the manual's table of operation phases (13.4, page 72) lists the same stages, see [PARAMETERS.md](PARAMETERS.md#boiler-state). A stage that table does not list (`S3-1`, `S7-3`, …) gets the PelTec II text as well.
+- A temperature of **-55** is shown as unknown, also on a PelTec Compact: the boiler reports it for a sensor that is not connected.
+- The settings are numbered one lower than on a PelTec II (the buffer tank temperature is 66, not 67), so their icons follow the titles.
+- The boiler schedule is not shown: this controller keeps three on and three off times a day, not the layout of the PelTec II.
+
 ## BioTec-L
 
 From the controller manual ("Technical instructions REGULATION BioTec-L"), checked against the diagnostics of a BioTec-L (v2.47aL):

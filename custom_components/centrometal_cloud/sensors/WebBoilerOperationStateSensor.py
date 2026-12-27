@@ -49,7 +49,15 @@ _B_STATE_MAP: dict[str, str] = {
 }
 
 
+# The PelTec and PelTec-lambda of the first generation show the same stages: "Technical instructions using of
+# REGULATION hot water boiler PelTec / PelTec-lambda", 13.4 Operation phases, page 72, lists OFF, S0-S6, SP1-SP5,
+# D0-D6, S7, PF0-PF4 and the grate cleaning with the same meaning, so they get the same texts. That table prints
+# the grate cleaning as "CO".
+_SAME_STAGE = {"CO": "C0"}
+
+
 def _stage_details(code: str) -> dict[str, object]:
+    code = _SAME_STAGE.get(code, code)
     description = _B_STATE_MAP.get(code, f"Unknown ({code})")
     if ": " in description:
         description = description.split(": ", 1)[1]
@@ -90,6 +98,7 @@ class WebBoilerOperationStateSensor(WebBoilerGenericSensor):
             return biotec_l.stage_text(key)
         if pelet_set.is_pelet_set(self.device):
             return pelet_set.stage_text(key)
+        key = _SAME_STAGE.get(key, key)
         return _B_STATE_MAP.get(key, f"Unknown ({key})")
 
     @property

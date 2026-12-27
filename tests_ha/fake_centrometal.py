@@ -105,6 +105,23 @@ BIOTEC_L = boiler(
     },
 )
 
+# A PelTec-lambda as its diagnostics showed it: off, with a buffer tank, no DHW tank and no outside sensor (-55).
+PELTEC = boiler(
+    7373,
+    "PTSERIAL",
+    "peltec",
+    "PelTec-lambda",
+    {
+        "B_STATE": "OFF",
+        "B_KONF": "3",
+        "B_VER": "v2.87_30L",
+        "B_PRODNAME": "PelTec-lambda",
+        "B_Tk1": "16.3",
+        "B_Tva1": "-55",
+        "B_Tkm1": "-55",
+    },
+)
+
 # A Cm Pelet-set with the values of a published capture (scr34m/centrometal-reverse-engineering).
 PELET_SET = boiler(
     6262,

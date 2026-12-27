@@ -45,7 +45,7 @@ async def async_setup_entry(hass: HomeAssistant, config_entry, async_add_entitie
         if device.get("type") in {"peltec", "peltec2", "compact"}:
             all_entities.extend(WebBoilerFireGridSensor.create_entities(hass, device))
 
-        if device.get("type") == "peltec2" or is_biotec_l(device) or is_pelet_set(device):
+        if device.get("type") in {"peltec2", "peltec"} or is_biotec_l(device) or is_pelet_set(device):
             all_entities.extend(WebBoilerOperationStateSensor.create_entities(hass, device))
 
         all_entities.extend(WebBoilerGenericSensor.create_conf_entities(hass, device))
@@ -116,7 +116,8 @@ def _async_remove_obsolete_sensors(hass: HomeAssistant, config_entry, devices, e
 def _async_show_boiler_state(hass: HomeAssistant, devices) -> None:
     """Bring a Boiler State out of the hidden, disabled entity it was before.
 
-    Up to 1.1.0 the stage of a BioTec-L, and up to 1.2.0 that of a Pelet-set, was an unclaimed parameter: a
+    Up to 1.1.0 the stage of a BioTec-L, up to 1.2.0 that of a Pelet-set and up to 1.3.4 that of a PelTec, was an
+    unclaimed parameter: a
     disabled, hidden sensor named "B_STATE", with the same unique ID the Boiler State sensor has now. Home
     Assistant keeps those flags in its registry (and restores them if the entry is deleted), so the new sensor
     would stay disabled. Flags the integration set are cleared; a flag the user set is left alone. An entry still
@@ -126,7 +127,7 @@ def _async_show_boiler_state(hass: HomeAssistant, devices) -> None:
     """
     registry = er.async_get(hass)
     for device in devices:
-        if not (is_biotec_l(device) or is_pelet_set(device)):
+        if not (device.get("type") == "peltec" or is_biotec_l(device) or is_pelet_set(device)):
             continue
         entity_id = registry.async_get_entity_id("sensor", DOMAIN, f"{device['serial']}-B_STATE")
         entry = registry.async_get(entity_id) if entity_id else None

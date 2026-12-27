@@ -59,3 +59,9 @@ def test_s4_is_the_stage_after_the_flame_appears() -> None:
     details = _stage_details("S4")
     assert details["description"] == "Electric heater working after flame appears"
     assert details["stage_group"] == "ignition_startup"
+
+
+def test_the_grate_cleaning_as_the_peltec_manual_prints_it() -> None:
+    """ "CO" in the first PelTec's table (13.4, page 72) is the stage the PelTec II's prints as "C0"."""
+    assert _stage_details("CO")["description"] == "Grate cleaning"
+    assert _stage_details("CO")["stage_group"] == "cleaning"
