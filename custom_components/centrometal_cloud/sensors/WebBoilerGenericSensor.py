@@ -673,6 +673,8 @@ class WebBoilerGenericSensor(SensorEntity):
         "SE01",
         "SE02",
         "wf_req",
+        # The number of the realtime message, not a reading of the boiler.
+        "clMsgId",
         # Raw encoded event markers. The decoded event history comes from
         # /wdata/data/multi/errors-list/{id} and is exposed separately.
         "IW1-1",

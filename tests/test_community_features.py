@@ -138,6 +138,12 @@ def test_peltec_shows_a_temperature_of_minus_55_as_unknown() -> None:
         assert created["B_Tk1"].native_value == "16.3"
 
 
+def test_the_realtime_message_number_is_not_an_entity() -> None:
+    device = _device("peltec", "PelTec-lambda", {"clMsgId": 8487521, "B_zahP1": "1"})
+    names = {e._param_name for e in WebBoilerGenericSensor.create_unknown_entities(_FAKE_HASS, device)}
+    assert names == {"B_zahP1"}
+
+
 def test_biotec_plus_unique_ids_match_the_original_integration() -> None:
     created = _conf_entities(_device("biopl", "BioTec-Plus"))
     assert created["B_razina"].unique_id == "ABC123-B_razina"
