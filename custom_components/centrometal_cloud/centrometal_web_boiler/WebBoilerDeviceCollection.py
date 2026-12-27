@@ -94,6 +94,23 @@ def _normalize_timestamp(timestamp: Any) -> int:
     return int(time.time())
 
 
+def _same_reading(old: Any, new: Any) -> bool:
+    """Whether two values are one reading: 0 and "0", 16.3 and "16.3", 66.0 and "66".
+
+    The realtime channel passes on the numbers the boiler sends, the status snapshot gives the same readings as
+    text. Compared as they come, every refresh looked like a change of every parameter: a PelTec-lambda had 77
+    of them, constants such as the hydraulic configuration included, written again at each refresh.
+    """
+    if isinstance(old, bool) or isinstance(new, bool):
+        return type(old) is type(new) and old == new
+    if old == new:
+        return True
+    try:
+        return float(str(old)) == float(str(new))
+    except (TypeError, ValueError):
+        return False
+
+
 def _decode_json_body(body: str) -> dict[str, Any]:
     cleaned = body.strip().rstrip("\x00")
     decoder = json.JSONDecoder()
@@ -303,7 +320,7 @@ class WebBoilerDeviceCollection(dict):
                             continue
                         value = param_data.get("v")
                         existing = device["parameters"].get(param_id)
-                        if existing is not None and existing.get("value") == value:
+                        if existing is not None and _same_reading(existing.get("value"), value):
                             # The snapshot repeats every parameter on every
                             # poll whether or not it moved; measured on a
                             # PelTec II Lambda, 73% of them had not.
@@ -448,7 +465,7 @@ class WebBoilerDeviceCollection(dict):
             if device.get("type") == "peltec2" and is_ignored_peltec2_parameter(param_id):
                 continue
             existing = device["parameters"].get(param_id)
-            if existing is not None and existing.get("value") == value:
+            if existing is not None and _same_reading(existing.get("value"), value):
                 # Same rule as the HTTP snapshot, so "Last updated" means the
                 # same thing whichever path delivered the reading. The
                 # controller sends almost only genuine changes here, so this

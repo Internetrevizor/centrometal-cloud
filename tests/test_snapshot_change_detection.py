@@ -121,6 +121,41 @@ def test_realtime_frames_follow_the_same_rule() -> None:
     asyncio.run(runner())
 
 
+def test_a_number_and_the_same_number_as_text_are_one_reading() -> None:
+    """The realtime channel sends numbers, the snapshot sends them as text."""
+
+    async def runner() -> None:
+        collection, device, notified = _collection()
+        frame = {
+            "headers": {"subscription": "sub-0", "destination": "/exchange/stomp/cm.inst.peltec2.SN1"},
+            "body": '{"B_KONF": 3, "B_Tk1": 66.0, "B_fan": 0, "B_STATE": "OFF"}',
+        }
+        await collection.parse_real_time_frame(frame)
+        first_seen = device.get_parameter("B_KONF")["timestamp"]
+        notified.clear()
+        same = {"B_KONF": ("3", 900), "B_Tk1": ("66", 900), "B_fan": ("0", 900), "B_STATE": ("OFF", 900)}
+        await collection.parse_installation_statuses(_status(same))
+        await collection.parse_real_time_frame(frame)
+        assert notified == []
+        assert device.get_parameter("B_KONF")["timestamp"] == first_seen
+        # A real change is still seen, in either form.
+        await collection.parse_installation_statuses(_status({**same, "B_Tk1": ("66.5", 901)}))
+        await collection.parse_real_time_frame({**frame, "body": '{"B_STATE": "S0", "B_fan": 1200}'})
+        assert notified == ["B_Tk1", "B_STATE", "B_fan"]
+
+    asyncio.run(runner())
+
+
+def test_text_that_only_looks_alike_is_still_a_change() -> None:
+    from centrometal_web_boiler.WebBoilerDeviceCollection import _same_reading
+
+    assert _same_reading("0", 0) and _same_reading(16.3, "16.3") and _same_reading("66", 66.0)
+    assert not _same_reading("OFF", "S0")
+    assert not _same_reading("v2.87", "v2.88")
+    assert not _same_reading(None, "0") and not _same_reading("?", 0)
+    assert not _same_reading(True, 1)
+
+
 def test_notify_all_updated_still_forces_every_entity() -> None:
     """The escape hatch used on websocket connect and on recovery from a stale
     period, which must not be affected by the change detection above."""
