@@ -62,6 +62,7 @@ From the controller manual ("Technical instructions using of REGULATION hot wate
 - A temperature of **-55** is shown as unknown, also on a PelTec Compact: the boiler reports it for a sensor that is not connected.
 - The settings are numbered one lower than on a PelTec II (the buffer tank temperature is 66, not 67), so their icons follow the titles.
 - The boiler schedule is not shown: this controller keeps three on and three off times a day, not the layout of the PelTec II.
+- The error and warning codes the boiler reports (`E36`, …) are named after the manual ("E36 Communication error with WiFi", pages 46–49). They stay disabled diagnostic sensors, as on a BioTec-L.
 
 ## BioTec-L
 

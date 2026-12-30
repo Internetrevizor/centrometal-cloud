@@ -138,6 +138,18 @@ def test_peltec_shows_a_temperature_of_minus_55_as_unknown() -> None:
         assert created["B_Tk1"].native_value == "16.3"
 
 
+def test_a_peltec_code_carries_the_manual_text() -> None:
+    """A PelTec-lambda with a weak WiFi signal reported E36."""
+    device = _device("peltec", "PelTec-lambda", {"E36": "P6B351775", "B_zahP1": "1"})
+    created = {e._param_name: e for e in WebBoilerGenericSensor.create_unknown_entities(_FAKE_HASS, device)}
+    assert created["E36"].name == "E36 Communication error with WiFi"
+    assert created["E36"].entity_registry_enabled_default is False
+    assert created["B_zahP1"].name == "B_zahP1"
+    # The names are the first PelTec's: a PelTec Compact keeps the bare code.
+    compact = _device("compact", "PelTec Compact", {"E36": "P6B351775"})
+    assert [e.name for e in WebBoilerGenericSensor.create_unknown_entities(_FAKE_HASS, compact)] == ["E36"]
+
+
 def test_the_realtime_message_number_is_not_an_entity() -> None:
     device = _device("peltec", "PelTec-lambda", {"clMsgId": 8487521, "B_zahP1": "1"})
     names = {e._param_name for e in WebBoilerGenericSensor.create_unknown_entities(_FAKE_HASS, device)}

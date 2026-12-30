@@ -7,7 +7,7 @@ from homeassistant.components.sensor import SensorEntity, SensorDeviceClass, Sen
 from homeassistant.const import UnitOfPower, UnitOfTime, PERCENTAGE
 from homeassistant.core import HomeAssistant
 
-from .. import biotec_l, pelet_set
+from .. import biotec_l, pelet_set, peltec
 from ..common import create_device_info, display_value, format_name, format_time
 
 from .generic_sensors_all import GENERIC_SENSORS_COMMON, get_generic_temperature_settings_sensors
@@ -701,6 +701,8 @@ class WebBoilerGenericSensor(SensorEntity):
                 name = biotec_l.code_name(param_name) or param_name
             elif pelet_set.is_pelet_set(device):
                 name = pelet_set.code_name(param_name) or param_name
+            elif device.get("type") == "peltec":
+                name = peltec.code_name(param_name) or param_name
             else:
                 name = param_name
             entities.append(
