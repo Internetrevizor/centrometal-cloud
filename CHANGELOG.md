@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.6 — PelTec (first generation): named error codes
+
+- **PelTec / PelTec-lambda (`peltec`):** the error and warning codes the boiler reports are named after its regulation manual (pages 46–49): the disabled diagnostic sensor "E36" is now "E36 Communication error with WiFi", and the same for every E and W code. They stay disabled. Seen on a PelTec-lambda 36 with a weak WiFi signal.
+- Nothing else changes.
+
 ## 1.3.5 — PelTec (first generation): Boiler State; fewer state writes
 
 From the controller manual "Technical instructions using of REGULATION hot water boiler PelTec / PelTec-lambda" and the diagnostics of a PelTec-lambda 36 (v2.87_30L).
