@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.7 — the switch reports an unconfirmed command; PelTec (first generation) names
+
+From three days of a PelTec-lambda 36's history (v2.87_30L, eight burns).
+
+- **Boiler Switch, every boiler:** a command the boiler does not confirm within 15 seconds is reported ("The boiler command was sent, but the boiler has not confirmed it yet"). The portal accepts a command for a boiler it cannot reach, and the switch went back without a word.
+- **Event History, every boiler:** the state is written when the list changes, not at every refresh.
+- **PelTec / PelTec-lambda (`peltec`), names:** "DHW Recirculation Pump", "DHW Recirculation Active" and "Buffer Tank Heat Request" are now "Burner Grate Opening", "Burner Grate Closing" and "Burner Grate At Rest": on this boiler they follow the grate in the grate cleaning. "Output Maximum Power" and "Configured Maximum Power" are "Mixing Valve Opening" and "Mixing Valve Closing". Entity IDs and states stay.
+- **PelTec, values:** "Mixing Valve" is a position in %, and the 200.1 sent at each start is unknown. "Auxiliary Output 1" is "Output Bitmask" and shows the mask the boiler sends ("a2") instead of On/Off. "Pellet Level" is unavailable while it reads 0 on a boiler without the fuel level option.
+- PelTec II: only the first two points.
+
 ## 1.3.6 — PelTec (first generation): named error codes
 
 - **PelTec / PelTec-lambda (`peltec`):** the error and warning codes the boiler reports are named after its regulation manual (pages 46–49): the disabled diagnostic sensor "E36" is now "E36 Communication error with WiFi", and the same for every E and W code. They stay disabled. Seen on a PelTec-lambda 36 with a weak WiFi signal.
