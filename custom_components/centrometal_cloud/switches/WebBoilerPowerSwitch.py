@@ -1,3 +1,4 @@
+import asyncio
 from typing import Any
 
 from homeassistant.core import HomeAssistant
@@ -6,6 +7,11 @@ from homeassistant.exceptions import HomeAssistantError
 
 from ..centrometal_web_boiler import HttpClientAuthError
 from ..common import create_device_info, format_name, format_time
+
+
+# How long to wait for the boiler to report that it took a command. On a PelTec-lambda and a PelTec II the report
+# comes within two seconds.
+CONFIRM_SECONDS = 15
 
 
 def _value_is_on(v: Any) -> bool | None:
@@ -42,6 +48,9 @@ class WebBoilerPowerSwitch(SwitchEntity):
         self._unique_id = device["serial"]
         self._param_cmd = device.get_parameter("B_CMD")
         self._param_state = device.get_parameter("B_STATE")
+        # The state a command waits for the boiler to report.
+        self._awaited: bool | None = None
+        self._confirmed = asyncio.Event()
 
     async def async_will_remove_from_hass(self) -> None:
         try:
@@ -67,6 +76,8 @@ class WebBoilerPowerSwitch(SwitchEntity):
         return False
 
     async def update_callback(self, _device):
+        if self._awaited is not None and self.is_on is self._awaited:
+            self._confirmed.set()
         self.async_write_ha_state()
 
     @property
@@ -132,6 +143,27 @@ class WebBoilerPowerSwitch(SwitchEntity):
         return attrs
 
     async def _async_turn_and_refresh(self, power_on: bool) -> None:
+        # A boiler whose state cannot be read (no B_CMD, a B_STATE that says neither on nor off) cannot confirm.
+        readable = self.is_on is not None
+        self._awaited = power_on
+        self._confirmed.clear()
+        try:
+            await self._async_send_and_refresh(power_on)
+            if not readable or self.is_on is power_on:
+                return
+            # The portal accepts a command for a boiler it cannot reach, and nothing happens: seven presses in an
+            # hour on a PelTec-lambda with a weak WiFi signal, none of them with an error.
+            try:
+                await asyncio.wait_for(self._confirmed.wait(), timeout=CONFIRM_SECONDS)
+            except TimeoutError as err:
+                raise HomeAssistantError(
+                    "The boiler command was sent, but the boiler has not confirmed it yet. "
+                    "It may not be connected to the portal."
+                ) from err
+        finally:
+            self._awaited = None
+
+    async def _async_send_and_refresh(self, power_on: bool) -> None:
         # WebBoilerClient re-raises HttpClientAuthError on purpose. Left
         # uncaught it reaches the frontend as an opaque "Unknown error" and the
         # expired session is never rebuilt; here it turns into a clear message
