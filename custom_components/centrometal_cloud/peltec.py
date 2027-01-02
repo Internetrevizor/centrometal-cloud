@@ -3,6 +3,16 @@
 From "Technical instructions using of REGULATION hot water boiler PelTec / PelTec-lambda", 4.0 History, pages 46-49.
 A PelTec-lambda 36 (v2.87_30L) with a weak WiFi signal reported ``E36`` with the value "P6B351775": a letter and the
 time on the controller's clock, in hexadecimal seconds.
+
+The names below come from three days of that boiler's history, eight burns, in the hydraulic configuration "4. BUF":
+
+* ``B_REO`` is on for seven seconds while the burner grate moves from 0 to +100 and ``B_REC`` while it moves back,
+  in the grate cleaning (C0) and nowhere else; ``B_bup`` is 1 except while the grate is between its two ends. On a
+  PelTec II the same three are the DHW recirculation and the buffer's heat request: this boiler has neither;
+* ``B_MPO`` and ``B_MPC`` are short pulses: after one of ``B_MPO`` alone the mixing valve position went up 46 times
+  and down 8, after one of ``B_MPC`` alone down 90 times and up once;
+* ``B_Out1`` is a hexadecimal mask ("a2", "100a"), not an on/off value;
+* ``B_misP`` is the mixing valve position, 0 to 100, with 200.1 for forty seconds at each start from OFF.
 """
 
 from __future__ import annotations
@@ -48,6 +58,16 @@ CODES = {
     "W2": "No flame in ignition stage",
     "W5": "Factory settings loaded",
     "W6": "Low return temperature",
+}
+
+
+NAMES = {
+    "B_REO": "Burner Grate Opening",
+    "B_REC": "Burner Grate Closing",
+    "B_bup": "Burner Grate At Rest",
+    "B_MPO": "Mixing Valve Opening",
+    "B_MPC": "Mixing Valve Closing",
+    "B_Out1": "Output Bitmask",
 }
 
 

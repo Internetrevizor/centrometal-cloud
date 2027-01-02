@@ -84,6 +84,8 @@ class WebBoilerGenericSensor(SensorEntity):
             }.get(parameter["name"], self._description)
             if parameter["name"] == "B_sng":
                 self._unit = UnitOfPower.KILO_WATT
+        if device.get("type") == "peltec":
+            self._description = peltec.NAMES.get(parameter["name"], self._description)
         self._attributes_map = sensor_data[4] if len(sensor_data) == 5 else {}
 
         self._serial = device["serial"]
@@ -228,6 +230,8 @@ class WebBoilerGenericSensor(SensorEntity):
             return 0
         if self.device.get("type") == "biopl" and self._param_name == "B_razP":
             return 0
+        if self.device.get("type") == "peltec" and self._param_name == "B_misP":
+            return 1
         if self.device.get("type") == "peltec2":
             if self._device_class == SensorDeviceClass.TEMPERATURE:
                 return 1
@@ -314,6 +318,12 @@ class WebBoilerGenericSensor(SensorEntity):
             return valid_percentage(value)
         if self.device.get("type") == "biopl" and self._param_name == "B_razP":
             return valid_percentage(value)
+        if self.device.get("type") == "peltec" and self._param_name == "B_misP":
+            # 200.1 for forty seconds at each start from OFF is not a position.
+            return valid_percentage(value)
+        if self.device.get("type") == "peltec" and self._param_name == "B_Out1":
+            # A hexadecimal mask ("a2", "100a"). Read as an on/off value it was "On" for "22" and text for "a2".
+            return None if value is None else str(value)
         if self.device.get("type") == "biopl" and self._param_name == "B_razina" and value is None:
             return None
         if self.device.get("type") == "peltec2" and self._param_name == "B_FotV":
@@ -383,6 +393,12 @@ class WebBoilerGenericSensor(SensorEntity):
             if self._param_name == "B_razP":
                 return valid_percentage(value) is not None
             return value is not None
+        if self.device.get("type") == "peltec" and self._param_name == "B_razP":
+            # A boiler without the fuel level option (bit 3 of B_addConf, as on the PelTec II) reports a constant 0,
+            # which reads as an empty tank. Any other value is shown whatever the option says.
+            value = valid_percentage(self.parameter.get("value"))
+            option = portal_hex_bit_is_set(self._parameter_value("B_addConf"), 3)
+            return value is not None and (value != 0 or option is True)
         if self.device.get("type") != "peltec2":
             return True
 

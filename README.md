@@ -60,6 +60,9 @@ From the controller manual ("Technical instructions using of REGULATION hot wate
 
 - **Boiler State** with the texts of the PelTec II: the manual's table of operation phases (13.4, page 72) lists the same stages, see [PARAMETERS.md](PARAMETERS.md#boiler-state). A stage that table does not list (`S3-1`, `S7-3`, …) gets the PelTec II text as well.
 - A temperature of **-55** is shown as unknown, also on a PelTec Compact: the boiler reports it for a sensor that is not connected.
+- The burner grate and the mixing valve are named after what three days of that boiler's history show: **Burner Grate Opening**, **Closing** and **At Rest** (`B_REO`, `B_REC`, `B_bup`) and **Mixing Valve Opening** and **Closing** (`B_MPO`, `B_MPC`). On a PelTec II the first three are the DHW recirculation and the buffer's heat request, and they carried those names here too.
+- **Mixing Valve** is the valve's position in %; the 200.1 the boiler sends for forty seconds at each start is unknown. **Output Bitmask** (`B_Out1`) shows the hexadecimal mask the boiler sends.
+- **Pellet Level** is unavailable while it reads 0 and the boiler does not have the fuel level option: that 0 is not an empty tank.
 - The settings are numbered one lower than on a PelTec II (the buffer tank temperature is 66, not 67), so their icons follow the titles.
 - The boiler schedule is not shown: this controller keeps three on and three off times a day, not the layout of the PelTec II.
 - The error and warning codes the boiler reports (`E36`, …) are named after the manual ("E36 Communication error with WiFi", pages 46–49). They stay disabled diagnostic sensors, as on a BioTec-L.

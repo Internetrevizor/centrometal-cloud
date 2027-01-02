@@ -138,7 +138,7 @@ PELTEC_LEGACY_EXTRA_SENSORS = {
     "B_fan": [None, "mdi:fan", None, "Fan Speed"],
     "B_fanB": [None, "mdi:fan", None, "Fan B Speed"],
     "B_FotV": [None, "mdi:fire-alert", None, "Fire Sensor"],
-    "B_misP": [None, "mdi:pipe-valve", None, "Mixing Valve"],
+    "B_misP": [PERCENTAGE, "mdi:pipe-valve", None, "Mixing Valve"],
     "B_puz": [None, "mdi:transfer-up", None, "Pellet Transporter"],
     # "aku": the accumulation (buffer) tank. On a PelTec II it switches with the return temperature while the boiler
     # fires and moves the boiler's leftover heat to the buffer when it is off; the pump that does it is the PWM pump.
