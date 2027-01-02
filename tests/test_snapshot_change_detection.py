@@ -156,6 +156,24 @@ def test_text_that_only_looks_alike_is_still_a_change() -> None:
     assert not _same_reading(True, 1)
 
 
+def test_the_event_list_is_reported_only_when_it_changes() -> None:
+    """Rewritten at every refresh with a new time, "No events" was a row in the recorder every few minutes."""
+    collection, device, _notified = _collection()
+    empty = {"1001": {"cols": [{"id": "description"}], "rows": []}}
+    [parameter] = collection.parse_errors_lists(empty)
+    assert parameter["value"] == "No events"
+    first_seen = parameter["timestamp"]
+    assert collection.parse_errors_lists(empty) == []
+    assert parameter["timestamp"] == first_seen
+    one = {"1001": {"cols": [{"id": "description"}], "rows": [["E22 Fuel level"]]}}
+    [parameter] = collection.parse_errors_lists(one)
+    assert parameter["value"] == "E22 Fuel level"
+    assert device["errors"] == [{"description": "E22 Fuel level"}]
+    assert collection.parse_errors_lists(one) == []
+    [parameter] = collection.parse_errors_lists(empty)
+    assert parameter["value"] == "No events"
+
+
 def test_notify_all_updated_still_forces_every_entity() -> None:
     """The escape hatch used on websocket connect and on recovery from a stale
     period, which must not be affected by the change detection above."""

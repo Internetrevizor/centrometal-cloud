@@ -435,8 +435,12 @@ class WebBoilerDeviceCollection(dict):
             for row in payload.get("rows", []):
                 if isinstance(row, list):
                     events.append({columns[i]: row[i] for i in range(min(len(columns), len(row)))})
-            device["errors"] = events
             parameter = device.get_or_create_parameter("Errors_History")
+            if events == device.get("errors") and parameter.get("timestamp") is not None:
+                # The same list as at the last refresh. Written again each time, with only the time changed, it was
+                # one row in the recorder every few minutes: 788 rows of "No events" in three days on one boiler.
+                continue
+            device["errors"] = events
             parameter["name"] = "Errors_History"
             if events:
                 latest = events[-1]
