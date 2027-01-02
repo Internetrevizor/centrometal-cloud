@@ -8,14 +8,14 @@ A Home Assistant integration for Centrometal boilers connected to the Centrometa
 
 To run a PelTec II Lambda without the cloud, see the companion project [Centrometal Local MQTT Protocol](https://github.com/Internetrevizor/centrometal-local-mqtt).
 
-**Tested on:** PelTec II Lambda, firmware v3.03dL, hydraulic scheme 43 (buffer + K1 DHW).
+**Tested on:** PelTec II Lambda, firmware v3.03dL, hydraulic scheme 43 (buffer + K1 DHW), and PelTec-lambda 36, firmware v2.87_30L, configuration 4 (buffer).
 
 ## Supported boilers
 
 | Boiler | Portal type | Boiler on/off | Heating circuits on/off | Editable settings | Tested by the maintainer |
 |---|---|---|---|---|---|
 | PelTec II (Lambda) | `peltec2` | yes | yes | yes | **yes** |
-| PelTec | `peltec` | yes | yes | yes | no |
+| PelTec | `peltec` | yes | yes | yes | **yes**: readings, switching on, a setting |
 | PelTec Compact | `compact` | yes (since 1.0.4) | yes | yes | no |
 | CM Pelet-set | `cmpelet` | yes | yes | yes | no |
 | BioTec (incl. BioTec-L) | `biotec` | no | yes | yes | no |
@@ -58,6 +58,7 @@ The other families use the mappings of the original project; see [Supported boil
 
 From the controller manual ("Technical instructions using of REGULATION hot water boiler PelTec / PelTec-lambda"), checked against the diagnostics of a PelTec-lambda 36 (v2.87_30L):
 
+- **Confirmed on that boiler**, over three days and eight burns: the readings follow the boiler through every stage; switched on from Home Assistant, the boiler reported the command in under two seconds; the buffer tank temperature set from Home Assistant was reported back by the controller in 1.3 seconds and kept. Switching off from Home Assistant and the heating circuit switches (the boiler has none) were not tried.
 - **Boiler State** with the texts of the PelTec II: the manual's table of operation phases (13.4, page 72) lists the same stages, see [PARAMETERS.md](PARAMETERS.md#boiler-state). A stage that table does not list (`S3-1`, `S7-3`, …) gets the PelTec II text as well.
 - A temperature of **-55** is shown as unknown, also on a PelTec Compact: the boiler reports it for a sensor that is not connected.
 - The burner grate and the mixing valve are named after what three days of that boiler's history show: **Burner Grate Opening**, **Closing** and **At Rest** (`B_REO`, `B_REC`, `B_bup`) and **Mixing Valve Opening** and **Closing** (`B_MPO`, `B_MPC`). On a PelTec II the first three are the DHW recirculation and the buffer's heat request, and they carried those names here too.
